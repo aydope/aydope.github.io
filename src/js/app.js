@@ -24,10 +24,13 @@ function writeStore(key, value) {
 // Used when Telegram is unreachable (no VPN). The timeout is short on purpose:
 // browsers only allow mailto: shortly after a click, so we also show a link
 // the user can tap, which counts as a fresh click.
-function fallbackToEmail(subject, body) {
+function fallbackToEmail(subject, body, queued = false) {
   const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const lead = queued
+    ? 'Could not send right now. It is saved and will be retried automatically.'
+    : 'Could not send directly.';
   showToast(
-    `Could not send directly. <a class="underline" href="${href}">Open your email app</a> or write to ${CONTACT_EMAIL}`,
+    `${lead} <a class="underline" href="${href}">Open your email app</a> or write to ${CONTACT_EMAIL}`,
     'info',
   );
   window.location.href = href;
@@ -53,6 +56,14 @@ async function notifyTelegram(text) {
     return { ok: false };
   }
 }
+
+// Keeps a message that could not be sent in the service worker outbox (Background Sync retries it).
+async function queueForRetry(text) {
+  return window.AydopePWA ? window.AydopePWA.queueMessage(text) : false;
+}
+window.addEventListener('aydope:outbox-flushed', () => {
+  showToast('Your earlier message was delivered', 'success');
+});
 
 function showToast(message, type = 'success') {
   document.getElementById('app-toast')?.remove();
@@ -173,8 +184,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const sections = ['about', 'skills', 'work', "services", 'github', 'now', 'faq', 'contact'].map((id) =>
-  document.getElementById(id),
+const sections = ['about', 'skills', 'work', 'services', 'github', 'now', 'faq', 'contact'].map(
+  (id) => document.getElementById(id),
 );
 const navLinks = document.querySelectorAll('[data-nav]');
 const observer = new IntersectionObserver(
@@ -189,9 +200,23 @@ const observer = new IntersectionObserver(
 );
 sections.forEach((s) => s && observer.observe(s));
 
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
+const contactForm = document.getElementById('contactForm');
+const contactValidator = window.FormValidator.attach(contactForm, {
+  'cf-name': { type: 'name' },
+  'cf-email': { type: 'email' },
+  'cf-msg': { type: 'message' },
+});
+
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  if (!contactValidator.validate()) return;
+  if (contactValidator.isBot()) {
+    // Pretend it worked so bots get nothing to react to.
+    showToast('Message sent successfully', 'success');
+    contactValidator.reset();
+    return;
+  }
   if (!checkRateLimit('contact')) return;
 
   const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -199,13 +224,10 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
   submitBtn.innerHTML = `<span class="spinner"></span>Sending…`;
 
-  const name = document.getElementById('cf-name').value;
-  const email = document.getElementById('cf-email').value;
-  const msg = document.getElementById('cf-msg').value;
+  const { 'cf-name': name, 'cf-email': email, 'cf-msg': msg } = contactValidator.values();
 
-  const result = await notifyTelegram(
-    `📬 New portfolio contact\nName: ${name}\nEmail: ${email}\nMessage: ${msg}`,
-  );
+  const text = `📬 New portfolio contact\nName: ${name}\nEmail: ${email}\nMessage: ${msg}`;
+  const result = await notifyTelegram(text);
 
   submitBtn.disabled = false;
   submitBtn.innerHTML = originalHTML;
@@ -213,21 +235,22 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   if (result.ok) {
     markRateLimit('contact');
     showToast('Message sent successfully', 'success');
-    e.target.reset();
+    contactValidator.reset();
   } else {
-    fallbackToEmail('Portfolio contact from ' + name, `${msg}\n\nFrom: ${name} (${email})`);
+    const queued = await queueForRetry(text);
+    fallbackToEmail('Portfolio contact from ' + name, `${msg}\n\nFrom: ${name} (${email})`, queued);
   }
 });
 
 // Resume dialog - track (backend/frontend) then language (en/fa), handled from one object
 const resumeLinks = {
   backend: {
-    en: 'src/assets/resume/backend-en.pdf',
-    fa: 'src/assets/resume/backend-fa.pdf',
+    en: '/src/assets/resume/backend-en.pdf',
+    fa: '/src/assets/resume/backend-fa.pdf',
   },
   frontend: {
-    en: 'src/assets/resume/frontend-en.pdf',
-    fa: 'src/assets/resume/frontend-fa.pdf',
+    en: '/src/assets/resume/frontend-en.pdf',
+    fa: '/src/assets/resume/frontend-fa.pdf',
   },
 };
 
@@ -480,85 +503,23 @@ async function typeTerminal() {
 }
 typeTerminal();
 
-let refreshing = false;
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register('/sw.js', { updateViaCache: 'none' })
-      .then((registration) => {
-        if (registration.waiting) {
-          showUpdateModal(registration.waiting);
-        }
-
-        registration.addEventListener('updatefound', () => {
-          const newWorker = registration.installing;
-          if (!newWorker) return;
-          newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              showUpdateModal(newWorker);
-            }
-          });
-        });
-
-        registration.update();
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') registration.update();
-        });
-        setInterval(() => registration.update(), 5 * 60 * 1000);
-      })
-      .catch((err) => {
-        console.error('[PWA] registration failed:', err);
-      });
-
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
-  });
-} else {
-  console.error('[PWA] this browser has no serviceWorker support');
-}
-
-const updateOverlay = document.getElementById('updateOverlay');
-const updateReloadBtn = document.getElementById('updateReloadBtn');
-const updateReloadSpinner = document.getElementById('updateReloadSpinner');
-const updateReloadLabel = document.getElementById('updateReloadLabel');
-const updateLaterBtn = document.getElementById('updateLaterBtn');
-let pendingWorker = null;
+// The service worker is registered in src/js/pwa.js (shared with the landing page). When an update is
+// waiting, pwa.js shows the tip next to the refresh button and the "update now?" modal; this page only
+// needs to know so the install banner stays out of the way.
 let updateAvailable = false;
-
-function showUpdateModal(worker) {
-  pendingWorker = worker;
+window.addEventListener('aydope:update-found', () => {
   updateAvailable = true;
   hideInstallBanner();
-  updateOverlay.classList.remove('hidden');
-  updateOverlay.classList.add('flex');
-}
-function hideUpdateModal() {
-  updateOverlay.classList.add('hidden');
-  updateOverlay.classList.remove('flex');
-}
-updateReloadBtn.addEventListener('click', () => {
-  updateReloadBtn.disabled = true;
-  updateLaterBtn.disabled = true;
-  updateReloadSpinner.classList.remove('hidden');
-  updateReloadLabel.textContent = 'Updating…';
-  if (pendingWorker) {
-    pendingWorker.postMessage('SKIP_WAITING');
-    setTimeout(() => {
-      if (!refreshing) window.location.reload();
-    }, 4000);
-  } else {
-    window.location.reload();
-  }
 });
-updateLaterBtn.addEventListener('click', hideUpdateModal);
 
 const consultOverlay = document.getElementById('consultOverlay');
 const consultClose = document.getElementById('consultClose');
 const consultForm = document.getElementById('consultForm');
+const consultValidator = window.FormValidator.attach(consultForm, {
+  'consult-name': { type: 'name' },
+  'consult-phone': { type: 'phone' },
+  'consult-area': { type: 'select' },
+});
 
 function openConsultDialog() {
   consultOverlay.classList.remove('hidden');
@@ -582,6 +543,13 @@ consultOverlay.addEventListener('click', (e) => {
 consultForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  if (!consultValidator.validate()) return;
+  if (consultValidator.isBot()) {
+    closeConsultDialog();
+    showToast('Request sent successfully', 'success');
+    consultValidator.reset();
+    return;
+  }
   if (!checkRateLimit('consult')) return;
 
   const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -589,13 +557,14 @@ consultForm.addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
   submitBtn.innerHTML = `<span class="spinner"></span>Sending…`;
 
-  const name = document.getElementById('consult-name').value;
-  const phone = document.getElementById('consult-phone').value;
-  const area = document.getElementById('consult-area').value;
+  const {
+    'consult-name': name,
+    'consult-phone': phone,
+    'consult-area': area,
+  } = consultValidator.values();
 
-  const result = await notifyTelegram(
-    `💬 New consultation request\nName: ${name}\nPhone: ${phone}\nWork area: ${area}`,
-  );
+  const text = `💬 New consultation request\nName: ${name}\nPhone: ${phone}\nWork area: ${area}`;
+  const result = await notifyTelegram(text);
 
   submitBtn.disabled = false;
   submitBtn.innerHTML = originalHTML;
@@ -605,11 +574,13 @@ consultForm.addEventListener('submit', async (e) => {
   if (result.ok) {
     markRateLimit('consult');
     showToast('Request sent successfully', 'success');
-    consultForm.reset();
+    consultValidator.reset();
   } else {
+    const queued = await queueForRetry(text);
     fallbackToEmail(
       'Consultation request from ' + name,
       `Name: ${name}\nPhone: ${phone}\nWork area: ${area}`,
+      queued,
     );
   }
 });
