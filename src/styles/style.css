@@ -1,18 +1,29 @@
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/src/assets/fonts/inter-tight-var.woff2') format('woff2');
+}
+
 :root {
-  --background: 240 6% 6%;
-  --foreground: 220 14% 96%;
-  --card: 240 6% 8.5%;
-  --card-foreground: 220 14% 96%;
-  --border: 240 5% 16%;
-  --input: 240 5% 16%;
-  --ring: 240 5% 34%;
-  --muted: 240 5% 13%;
-  --muted-foreground: 240 4% 62%;
-  --accent: 158 44% 52%;
-  --accent-foreground: 240 6% 6%;
-  --primary: 220 14% 96%;
-  --primary-foreground: 240 6% 6%;
-  --radius: 0.6rem;
+  /* Same palette as the landing page (dark theme) */
+  --background: 240 28% 4%;
+  --foreground: 232 40% 96%;
+  --card: 240 26% 9%;
+  --card-foreground: 232 40% 96%;
+  --border: 240 16% 19%;
+  --input: 240 16% 19%;
+  --ring: 232 100% 80%;
+  --muted: 240 22% 12%;
+  --muted-foreground: 235 14% 69%;
+  --accent: 232 100% 80%;
+  --accent-foreground: 240 28% 4%;
+  --primary: 232 40% 96%;
+  --primary-foreground: 240 28% 4%;
+  --blue: #1a2ffb;
+  --radius: 1rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -24,13 +35,14 @@ html {
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Inter Tight', 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 ::selection {
-  background: hsl(var(--accent) / 0.3);
-  color: hsl(var(--foreground));
+  background: var(--blue);
+  color: #fff;
 }
 
 .bg-grid {
@@ -45,16 +57,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 2.5rem;
-  padding: 0 1.1rem;
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-  font-weight: 500;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
   white-space: nowrap;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    opacity 0.15s ease;
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.4s var(--ease);
 }
 .btn:focus-visible {
   outline: 2px solid hsl(var(--ring));
@@ -91,7 +104,9 @@ body {
   color: hsl(var(--primary-foreground));
 }
 .btn-primary:hover {
-  opacity: 0.88;
+  background: var(--blue);
+  color: #fff;
+  transform: translateY(-2px);
 }
 .btn-outline {
   background: transparent;
@@ -100,6 +115,8 @@ body {
 }
 .btn-outline:hover {
   background: hsl(var(--muted));
+  border-color: hsl(var(--accent) / 0.5);
+  transform: translateY(-2px);
 }
 .btn-ghost {
   background: transparent;
@@ -113,7 +130,15 @@ body {
 .card {
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
+  border-radius: 1.5rem;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: hsl(var(--accent) / 0.45);
+  }
 }
 
 .badge {
@@ -132,9 +157,9 @@ body {
 
 .input {
   width: 100%;
-  height: 2.5rem;
-  border-radius: var(--radius);
-  background: hsl(var(--muted) / 0.5);
+  height: 2.9rem;
+  border-radius: 1rem;
+  background: hsl(var(--muted) / 0.6);
   border: 1px solid hsl(var(--border));
   color: hsl(var(--foreground));
   padding: 0 0.85rem;
@@ -142,7 +167,8 @@ body {
 }
 .input:focus {
   outline: 2px solid hsl(var(--ring));
-  outline-offset: 1px;
+  outline-offset: 2px;
+  border-color: transparent;
 }
 textarea.input {
   height: auto;
@@ -151,9 +177,26 @@ textarea.input {
 }
 
 .nav-link {
+  position: relative;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
-  transition: color 0.15s ease;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 .nav-link:hover,
 .nav-link.active {
@@ -239,4 +282,233 @@ textarea.input {
   justify-content: center;
   background-color: hsl(var(--muted));
   color: hsl(var(--accent));
+}
+
+/* Form validation (shared validator: src/js/form-validate.js) */
+.field-err {
+  margin-top: 0.4rem;
+  color: #ff9a9a;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.field-err::before {
+  content: '! ';
+  font-weight: 700;
+}
+.field-err[hidden],
+.form-summary[hidden] {
+  display: none;
+}
+.form-summary {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ff9a9a;
+  border-radius: 0.5rem;
+  color: #ffd4d4;
+  font-size: 0.875rem;
+}
+.input[aria-invalid='true'] {
+  border-color: #ff9a9a;
+}
+
+/* Footer button that opens the cache manager (src/js/pwa.js) */
+.cache-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cache-link[hidden] {
+  display: none;
+}
+
+[data-cache-refresh][hidden] {
+  display: none !important;
+}
+[data-cache-refresh][aria-busy='true'] i {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth cross-page transitions between the landing page, this portfolio and /cache/ */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* =============================================================================================
+   Closer to the landing page: logo, headings, floating spheres, progress bar, scroll reveals
+   ============================================================================================= */
+header.sticky {
+  background: hsl(var(--background) / 0.78);
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.brand-link img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease);
+}
+.brand-link:hover img {
+  transform: translateY(-2px) scale(1.08);
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+.badge {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: hsl(var(--card) / 0.7);
+  backdrop-filter: blur(10px);
+}
+
+/* hero: floating glossy spheres, like the landing page */
+.p-hero {
+  isolation: isolate;
+}
+.p-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(0, calc(var(--hp, 0) * 60px), 0);
+  opacity: calc(1 - var(--hp, 0) * 0.8);
+}
+.p-orbs i {
+  position: absolute;
+  border-radius: 50%;
+  animation: p-float 9s ease-in-out infinite;
+}
+.p-orbs i:nth-child(1) {
+  width: min(20rem, 36vw);
+  aspect-ratio: 1;
+  right: 2%;
+  top: 8%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 4%, #6f7bff 18%, #1a2ffb 52%, #0a1185 100%);
+  box-shadow: 0 3rem 6rem rgba(26, 47, 251, 0.35);
+  opacity: 0.85;
+}
+.p-orbs i:nth-child(2) {
+  width: min(9rem, 18vw);
+  aspect-ratio: 1;
+  right: 38%;
+  top: 4%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 6%, #4a4a6e 38%, #15152a 100%);
+  animation-delay: -3s;
+  opacity: 0.8;
+}
+.p-orbs i:nth-child(3) {
+  width: min(12rem, 24vw);
+  aspect-ratio: 1;
+  right: 6%;
+  bottom: 4%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 18%, #dfe2f4 58%, #9ea3c9 100%);
+  animation-delay: -5s;
+  opacity: 0.55;
+}
+@keyframes p-float {
+  50% {
+    transform: translateY(-1.4rem);
+  }
+}
+
+/* scroll progress */
+.p-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  height: 3px;
+  pointer-events: none;
+}
+.p-progress i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sp, 0));
+}
+
+/* reveal on scroll (the .js class is set by the inline script in the head) */
+.js [data-rv] {
+  opacity: 0;
+  transform: translate3d(0, 1.8rem, 0);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 1s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-rv].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Display settings chosen on the landing page apply here too */
+:root[data-text='lg'] {
+  font-size: 112.5%;
+}
+:root[data-text='xl'] {
+  font-size: 125%;
+}
+:root[data-contrast='high'] {
+  --muted-foreground: 232 40% 90%;
+  --border: 232 20% 55%;
+}
+:root[data-contrast='high'] a:not(.btn):not(.brand-link):not(.nav-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+:root[data-motion='reduce'] [data-rv] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+:root[data-motion='reduce'] .p-orbs {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-orbs i {
+    animation: none;
+  }
+  .p-orbs {
+    transform: none;
+  }
+  .js [data-rv] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn,
+  .nav-link::after,
+  .brand-link img {
+    transition: none;
+  }
 }
