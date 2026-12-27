@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="author" content="Amin Sadeghi" />
+    <meta name="theme-color" content="#eef0f8" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://aydope.github.io/src/assets/logo/favicon-96x96.png?v=4"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="https://aydope.github.io/src/assets/logo/favicon.ico?v=4" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://aydope.github.io/src/assets/logo/apple-touch-icon.png?v=4"
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/inter-tight-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/landing.css?v=7" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var p = JSON.parse(localStorage.getItem('aydope-prefs') || '{}');
+          var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
+          if (p.text === 'lg' || p.text === 'xl') d.dataset.text = p.text;
+          if (p.motion === 'reduce') d.dataset.motion = 'reduce';
+          if (p.contrast === 'high') d.dataset.contrast = 'high';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = dark ? '#07070d' : '#eef0f8';
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aydope ● Cache &amp; updates</title>
+    <meta
+      name="description"
+      content="See what this site stores on your device, clear it, and download the latest version."
+    />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="cachepage">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="cp-top">
+      <a class="brand" href="/" aria-label="Aydope home"
+        ><img class="mark" src="/src/assets/logo/favicon-96x96.png" width="32" height="32" alt="" /><span>aydope</span></a
+      >
+      <nav aria-label="Pages">
+        <a class="pillb" href="/">Back to site</a><a class="pillb" href="/portfolio/">Portfolio</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap cp" tabindex="-1">
+      <p class="eyebrow">Maintenance</p>
+      <h1>Cache &amp; updates</h1>
+      <p class="lead">
+        This site keeps copies of its files on your device so it opens fast and also works offline. If
+        something looks outdated or broken, empty it here and download the newest version.
+      </p>
+
+      <section class="cp-hero" aria-labelledby="cp-act-h">
+        <h2 id="cp-act-h">Update everything</h2>
+        <p>
+          Downloads fresh copies of all files first. Only if that works, the old copies are deleted and the
+          new ones saved. Unsent messages are kept.
+        </p>
+        <button type="button" id="cp-refresh" class="pillb pillb-blue pillb-lg" disabled>
+          <span>Clear all cache and download the new version</span
+          ><span class="dotc"
+            ><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                d="M4 12 12 4M5.5 4H12v6.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></span>
+        </button>
+        <p id="cp-status" class="cp-status" role="status" aria-live="polite"></p>
+        <p id="cp-unsupported" class="cp-warn" hidden>
+          Your browser does not support offline mode, so nothing is saved on this device.
+        </p>
+      </section>
+
+      <section aria-labelledby="cp-now-h">
+        <h2 id="cp-now-h">Right now</h2>
+        <dl class="cp-cards">
+          <div>
+            <dt>Release</dt>
+            <dd id="cp-release">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Build</dt>
+            <dd id="cp-build">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Offline mode</dt>
+            <dd id="cp-mode">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Saved on this device</dt>
+            <dd id="cp-total">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Unsent messages</dt>
+            <dd id="cp-outbox">&mdash;</dd>
+          </div>
+        </dl>
+        <p class="cp-note" id="cp-quota"></p>
+      </section>
+
+      <section aria-labelledby="cp-tab-h">
+        <h2 id="cp-tab-h">What is stored</h2>
+        <div class="cp-scroll">
+          <table class="cp-table">
+            <caption class="sr">
+              Storage buckets, their version, number of files and size
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Storage</th>
+                <th scope="col">Version</th>
+                <th scope="col" class="n">Files</th>
+                <th scope="col" class="n">Size</th>
+                <th scope="col"><span class="sr">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="cp-rows">
+              <tr>
+                <td colspan="5">Loading&hellip;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cp-note">
+          Each storage has its own version. Refreshing one row only replaces that kind of file.
+        </p>
+      </section>
+
+      <section aria-labelledby="cp-hist-h">
+        <h2 id="cp-hist-h">Version history on this device</h2>
+        <ol id="cp-history" class="cp-history">
+          <li>Nothing yet.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="cp-more-h">
+        <h2 id="cp-more-h">More</h2>
+        <div class="cp-actions">
+          <button type="button" id="cp-check" class="pillb pillb-line">Check for updates</button>
+          <button type="button" id="cp-offline" class="pillb pillb-line">Turn off offline mode</button>
+        </div>
+      </section>
+    </main>
+    <script src="/src/js/pwa.js?v=1" defer></script>
+    <script src="/src/js/cache-page.js?v=1" defer></script>
+  </body>
+</html>
