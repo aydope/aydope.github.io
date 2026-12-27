@@ -1,103 +1,90 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="author" content="Amin Sadeghi" />
+    <meta name="theme-color" content="#eef0f8" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://aydope.github.io/src/assets/logo/favicon-96x96.png?v=4"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="https://aydope.github.io/src/assets/logo/favicon.ico?v=4" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://aydope.github.io/src/assets/logo/apple-touch-icon.png?v=4"
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/inter-tight-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/landing.css?v=7" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var p = JSON.parse(localStorage.getItem('aydope-prefs') || '{}');
+          var dark =
+            p.theme === 'dark' ||
+            (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
+          if (p.text === 'lg' || p.text === 'xl') d.dataset.text = p.text;
+          if (p.motion === 'reduce') d.dataset.motion = 'reduce';
+          if (p.contrast === 'high') d.dataset.contrast = 'high';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = dark ? '#07070d' : '#eef0f8';
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aydope — Fast, findable websites</title>
     <meta
       name="description"
-      content="Amin Sadeghi, known as Aydope, is a MERN Stack Developer specializing in React, Node.js, and the MERN stack."
+      content="Aydope designs and builds fast, accessible business websites, landing pages and web apps with technical SEO built in. Request a quote."
     />
-    <meta name="author" content="Amin Sadeghi" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#09090b" />
-    <meta name="color-scheme" content="dark" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <link rel="canonical" href="https://aydope.github.io/" />
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aydope" />
-    <meta property="og:title" content="Amin Sadeghi (Aydope) | MERN Stack Developer" />
+    <meta property="og:title" content="Aydope — Fast, findable websites" />
+    <meta
+      property="og:description"
+      content="Aydope designs and builds fast, accessible business websites, landing pages and web apps with technical SEO built in. Request a quote."
+    />
     <meta property="og:url" content="https://aydope.github.io/" />
+    <meta property="og:locale" content="en_US" />
     <meta
       property="og:image"
-      content="https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=2"
+      content="https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=4"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aydope - Amin Sadeghi, MERN Stack Developer" />
-    <meta
-      property="og:description"
-      content="MERN Stack Developer specializing in React, Node.js, and the MERN stack. Explore my projects, technical work, and development experience."
-    />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter -->
+    <meta property="og:image:alt" content="Aydope, web design and development" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@_aydope" />
     <meta name="twitter:creator" content="@_aydope" />
-    <meta name="twitter:title" content="Amin Sadeghi (Aydope) | MERN Stack Developer" />
+    <meta name="twitter:title" content="Aydope — Fast, findable websites" />
     <meta
       name="twitter:description"
-      content="MERN Stack Developer specializing in React, Node.js, and the MERN stack."
+      content="Aydope designs and builds fast, accessible business websites, landing pages and web apps with technical SEO built in. Request a quote."
     />
     <meta
       name="twitter:image"
-      content="https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=2"
+      content="https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=4"
     />
-    <meta name="twitter:image:alt" content="Aydope - Amin Sadeghi, MERN Stack Developer" />
-
-    <title>Aydope | MERN Stack Developer</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
-
-    <link
-      rel="shortcut icon"
-      href="https://aydope.github.io/src/assets/logo/favicon.ico?v=2"
-      type="image/x-icon"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://aydope.github.io/src/assets/logo/favicon-96x96.png?v=2"
-      sizes="96x96"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="https://aydope.github.io/src/assets/logo/favicon.svg?v=2"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="https://aydope.github.io/src/assets/logo/apple-touch-icon.png?v=2"
-    />
-
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json" />
-    <meta name="application-name" content="Aydope" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Aydope" />
-
-    <script src="src/js/tailwindcss.js"></script>
-    <script src="src/js/tailwind.config.js"></script>
-    <link rel="stylesheet" href="src/styles/style.css" />
-
+    <meta name="twitter:image:alt" content="Aydope, web design and development" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -108,25 +95,10 @@
             "url": "https://aydope.github.io/",
             "name": "Aydope",
             "alternateName": "Amin Sadeghi",
-            "description": "Official portfolio of Amin Sadeghi (Aydope), a mern-stack developer specializing in the MERN stack.",
             "inLanguage": "en",
             "publisher": {
               "@id": "https://aydope.github.io/#person"
             }
-          },
-          {
-            "@type": "ProfilePage",
-            "@id": "https://aydope.github.io/#profile",
-            "url": "https://aydope.github.io/",
-            "name": "Amin Sadeghi (Aydope) | MERN-Stack Developer",
-            "description": "Explore the portfolio, projects, and technical work of Amin Sadeghi, a mern-stack developer specializing in React, Node.js, and the MERN stack.",
-            "isPartOf": {
-              "@id": "https://aydope.github.io/#website"
-            },
-            "mainEntity": {
-              "@id": "https://aydope.github.io/#person"
-            },
-            "inLanguage": "en"
           },
           {
             "@type": "Person",
@@ -134,22 +106,23 @@
             "name": "Amin Sadeghi",
             "alternateName": "Aydope",
             "url": "https://aydope.github.io/",
-            "jobTitle": "MERN-Stack Developer",
-            "description": "MERN-Stack Developer specializing in JavaScript, TypeScript, React, Node.js, and the MERN stack, with an interest in building scalable web applications, REST APIs, and real-time systems.",
+            "jobTitle": "Web Designer and Full-Stack Developer",
+            "email": "mailto:amin0xa1b@gmail.com",
+            "image": "https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=4",
             "knowsAbout": [
-              "Full-Stack Development",
-              "MERN Stack",
+              "Web Design",
+              "Web Development",
+              "Technical SEO",
               "JavaScript",
               "TypeScript",
               "React",
               "Node.js",
               "Express.js",
               "MongoDB",
-              "NestJs",
-              "Next.js",
+              "Tailwind CSS",
               "REST API Development",
-              "Web Application Development",
-              "Real-Time Applications"
+              "Progressive Web Apps",
+              "Next.js"
             ],
             "sameAs": [
               "https://github.com/aydope",
@@ -158,1124 +131,1206 @@
               "https://t.me/aydope",
               "https://instagram.com/aydope.dev"
             ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://aydope.github.io/#service",
+            "name": "Aydope Web Design and Development",
+            "url": "https://aydope.github.io/",
+            "image": "https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=4",
+            "description": "Aydope designs and builds fast, accessible business websites, landing pages and web apps with technical SEO built in. Request a quote.",
+            "provider": {
+              "@id": "https://aydope.github.io/#person"
+            },
+            "founder": {
+              "@id": "https://aydope.github.io/#person"
+            },
+            "email": "amin0xa1b@gmail.com",
+            "areaServed": "Worldwide",
+            "availableLanguage": ["English", "Persian"],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tehran",
+              "addressCountry": "IR"
+            },
+            "knowsAbout": [
+              "Web Design",
+              "Web Development",
+              "Technical SEO",
+              "JavaScript",
+              "TypeScript",
+              "React",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "Tailwind CSS",
+              "REST API Development",
+              "Progressive Web Apps",
+              "Next.js"
+            ],
+            "sameAs": [
+              "https://github.com/aydope",
+              "https://www.linkedin.com/in/mohammad-amin-sadeghi",
+              "https://x.com/_aydope",
+              "https://t.me/aydope",
+              "https://instagram.com/aydope.dev"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "amin0xa1b@gmail.com",
+              "availableLanguage": ["English", "Persian"]
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Web design and development services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Landing pages",
+                    "description": "One page with one goal. A clear message, fast loading and a form that works, ready for ads and search.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Business websites",
+                    "description": "Multi-page sites for companies and studios, with a clean structure you can keep growing.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Web apps",
+                    "description": "Dashboards, portals and internal tools built full stack with React, Node.js and MongoDB.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Backend and APIs",
+                    "description": "REST APIs with authentication, validation and proper error handling, built and tested with Postman.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Redesigns",
+                    "description": "Rebuild a slow or dated site and keep the pages that already bring visitors.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Technical SEO",
+                    "description": "Semantic markup, metadata, structured data, sitemaps and clean URLs, set up before launch.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Speed and PWA",
+                    "description": "Lean pages, lazy-loaded images and installable, offline-friendly apps with service workers.",
+                    "provider": {
+                      "@id": "https://aydope.github.io/#person"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://aydope.github.io/#webpage",
+            "url": "https://aydope.github.io/",
+            "name": "Aydope — Fast, findable websites",
+            "description": "Aydope designs and builds fast, accessible business websites, landing pages and web apps with technical SEO built in. Request a quote.",
+            "inLanguage": "en",
+            "dateModified": "2026-12-07",
+            "isPartOf": {
+              "@id": "https://aydope.github.io/#website"
+            },
+            "about": {
+              "@id": "https://aydope.github.io/#service"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://aydope.github.io/src/assets/logo/aydope-og-image-1200x630.png?v=4",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://aydope.github.io/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How much does a website cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the number of pages, custom features and content. Send a short brief and I reply with a fixed quote and timeline before any work starts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does a project take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A focused landing page needs far less time than a web app with accounts and a database. I give a realistic timeline together with the quote."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will my site rank on Google?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nobody can promise rankings. I control the technical side: semantic HTML, metadata, structured data, sitemaps and speed. Content quality and competition decide the rest, and I tell you what to write and what to measure."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you have client work to show?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not yet. My public work is personal projects with open source code on GitHub. I tell you upfront what fits my current experience, and you can judge the code yourself."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which technologies do you use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "HTML, CSS, JavaScript and TypeScript, React and Tailwind CSS on the front end, and Node.js, Express and MongoDB on the back end."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you build the backend too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. I build REST APIs with authentication, validation and error handling, and connect them to a React interface when you need a full product."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do payment and contracts work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I am based in Iran, so we agree payment methods and contract terms before work begins. I accept USDT (Tether), ETH (Ethereum) and other widely used cryptocurrencies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are you based and when are you available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I work remotely from Tehran in English and Persian, with flexible hours that overlap most European working days."
+                }
+              }
+            ]
           }
         ]
       }
     </script>
   </head>
-
-  <body class="min-h-screen">
-    <a href="#home" class="skip-link">Skip to content</a>
-
-    <!-- HEADER -->
-    <header class="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur">
-      <div class="max-w-5xl mx-auto h-16 px-5 md:px-6 flex items-center justify-between">
-        <a href="#home" class="flex items-center gap-2 font-mono text-sm font-medium">
-          <span class="text-muted-foreground">~/</span><span>aydope</span>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-7" id="desktopNav">
-          <a href="#about" class="nav-link" data-nav="about">About</a>
-          <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
-          <a href="#work" class="nav-link" data-nav="work">Work</a>
-          <a href="#services" class="nav-link" data-nav="services">Services</a>
-          <a href="#github" class="nav-link" data-nav="github">GitHub</a>
-          <a href="#now" class="nav-link" data-nav="now">Now</a>
-          <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
-          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-2">
-          <button id="resumeBtnHeader" class="btn btn-outline hidden sm:inline-flex">
-            <span>Resume</span> <i class="bi bi-file-earmark-text"></i>
-          </button>
-          <a href="mailto:amin0xa1b@gmail.com" class="btn btn-primary hidden sm:inline-flex">
-            <span>Get in touch</span>
-          </a>
-          <button
-            id="menuToggle"
-            class="md:hidden btn-ghost !h-9 !w-9 !p-0"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="mobileSidebar"
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip skip-2" href="#contact">Skip to contact form</a>
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <header class="top" id="top">
+      <div class="top-in">
+        <a class="brand" href="/" aria-label="Aydope home"
+          ><img
+            class="mark"
+            src="/src/assets/logo/favicon-96x96.png"
+            width="32"
+            height="32"
+            alt=""
+          /><span>aydope</span></a
+        >
+        <a class="pillb pillb-dark top-cta" href="/#contact"
+          ><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+            <path
+              d="M3 5.5h14v9H3zM3.5 6l6.5 5 6.5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            /></svg
+          ><span>Let's talk</span></a
+        >
+        <button
+          class="pillb theme-toggle"
+          id="theme"
+          type="button"
+          aria-label="Switch to dark theme"
+        >
+          <svg
+            class="i-sun"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
           >
-            <i class="bi bi-list text-xl"></i>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- MOBILE SIDEBAR + OVERLAY -->
-    <div
-      id="sidebarOverlay"
-      class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden md:hidden"
-    ></div>
-
-    <aside
-      id="mobileSidebar"
-      class="fixed top-0 right-0 z-50 h-full w-[82%] max-w-xs bg-card border-l border-border md:hidden flex flex-col translate-x-full transition-transform duration-300 ease-out"
-      aria-hidden="true"
-    >
-      <div class="flex items-center justify-between h-16 px-5 border-b border-border shrink-0">
-        <span class="flex items-center gap-2 font-mono text-sm font-medium">
-          <span class="text-muted-foreground">~/</span><span>aydope</span>
-        </span>
-        <button id="sidebarClose" class="btn-ghost !h-9 !w-9 !p-0" aria-label="Close menu">
-          <i class="bi bi-x-lg text-lg"></i>
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path
+              d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            /></svg
+          ><svg
+            class="i-moon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          class="pillb menu"
+          id="menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Open menu"
+          data-open="Open menu"
+          data-close="Close menu"
+        >
+          <b>Menu</b><span class="bars" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
-
-      <nav class="flex flex-col gap-1 px-3 py-4 overflow-y-auto">
-        <a href="#about" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">About</a>
-        <a href="#skills" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Skills</a>
-        <a href="#education" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Education</a>
-        <a href="#work" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Work</a>
-        <a href="#services" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Services</a>
-        <a href="#github" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">GitHub</a>
-        <a href="#now" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Now</a>
-        <a href="#faq" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">FAQ</a>
-        <a href="#contact" class="nav-link px-3 py-2.5 rounded-md hover:bg-muted">Contact</a>
+      <nav id="nav" aria-label="Main">
+        <div class="nav-in">
+          <div class="nav-links">
+            <a href="/#services"><span class="n">01</span><span class="t">Services</span></a
+            ><a href="/#work"><span class="n">02</span><span class="t">Work</span></a
+            ><a href="/#process"><span class="n">03</span><span class="t">Process</span></a
+            ><a href="/#faq"><span class="n">04</span><span class="t">FAQ</span></a
+            ><a href="/#contact"><span class="n">05</span><span class="t">Contact</span></a
+            ><a class="nav-alt" href="/portfolio/"
+              ><span class="t">Developer portfolio</span
+              ><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path
+                  d="M4 12 12 4M5.5 4H12v6.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+          <div class="nav-info">
+            <p class="k">General enquiries</p>
+            <p><a href="mailto:amin0xa1b@gmail.com">amin0xa1b@gmail.com</a></p>
+            <p class="k">Follow</p>
+            <ul>
+              <li><a href="https://t.me/aydope" rel="noopener">Telegram</a></li>
+              <li>
+                <a href="https://www.linkedin.com/in/mohammad-amin-sadeghi" rel="noopener"
+                  >LinkedIn</a
+                >
+              </li>
+              <li><a href="https://github.com/aydope" rel="noopener">GitHub</a></li>
+              <li><a href="https://x.com/_aydope" rel="noopener">X</a></li>
+              <li><a href="https://instagram.com/aydope.dev" rel="noopener">Instagram</a></li>
+            </ul>
+            <p class="k">Site data</p>
+            <p class="site-data">
+              <button type="button" class="pillb pillb-dark" data-cache-refresh hidden>
+                Check for updates
+              </button>
+              <button type="button" class="upd-tip" data-update-tip hidden></button>
+              <a href="/cache/">Cache details</a>
+            </p>
+            <p class="k">Display &amp; app</p>
+            <p class="site-data">
+              <button type="button" class="pillb pillb-line" data-open-prefs>
+                Display settings
+              </button>
+              <button type="button" class="pillb pillb-line" data-install hidden>
+                Install app
+              </button>
+            </p>
+          </div>
+        </div>
       </nav>
-
-      <div class="mt-auto px-4 py-4 border-t border-border flex flex-col gap-2 shrink-0">
-        <button id="resumeBtnMobile" class="btn btn-outline w-full">
-          <span>Resume</span> <i class="bi bi-file-earmark-text"></i>
-        </button>
-        <a href="mailto:amin0xa1b@gmail.com" class="btn btn-primary w-full"
-          ><span>Get in touch</span></a
-        >
-        <div class="flex items-center justify-center gap-4 pt-2 text-lg text-muted-foreground">
-          <a
-            href="https://github.com/aydope"
-            class="hover:text-foreground transition"
-            aria-label="GitHub"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="bi bi-github"></i
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/mohammad-amin-sadeghi"
-            class="hover:text-foreground transition"
-            aria-label="LinkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="bi bi-linkedin"></i
-          ></a>
-          <a
-            href="https://instagram.com/aydope.dev"
-            class="hover:text-foreground transition"
-            aria-label="Instagram"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="bi bi-instagram"></i
-          ></a>
-          <a
-            href="https://x.com/_aydope"
-            class="hover:text-foreground transition"
-            aria-label="X (Twitter)"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="bi bi-twitter-x"></i
-          ></a>
-          <a
-            href="https://t.me/aydope"
-            class="hover:text-foreground transition"
-            aria-label="Telegram"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="bi bi-telegram"></i
-          ></a>
-        </div>
-      </div>
-    </aside>
-
-    <!-- RESUME DIALOG -->
-    <div
-      id="resumeOverlay"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-5"
-    >
-      <div
-        class="card w-full max-w-sm p-6 relative"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="resumeTitle"
-      >
-        <button
-          id="resumeClose"
-          class="absolute top-3.5 right-3.5 btn-ghost !h-8 !w-8 !p-0"
-          aria-label="Close"
-        >
-          <i class="bi bi-x-lg"></i>
-        </button>
-
-        <!-- Step 1: choose track -->
-        <div id="resumeStep1">
-          <h3 id="resumeTitle" class="font-semibold text-lg mb-1.5">Which resume?</h3>
-          <p class="text-sm text-muted-foreground mb-5">Pick the version that fits the role.</p>
-          <div class="grid grid-cols-2 gap-3">
-            <button
-              class="resume-track card p-4 text-left hover:bg-muted transition"
-              data-track="backend"
-            >
-              <i class="bi bi-hdd-network text-accent mb-2 block"></i>
-              <span class="text-sm font-medium">Backend</span>
-            </button>
-            <button
-              class="resume-track card p-4 text-left hover:bg-muted transition"
-              data-track="frontend"
-            >
-              <i class="bi bi-window text-accent mb-2 block"></i>
-              <span class="text-sm font-medium">Frontend</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2: choose language -->
-        <div id="resumeStep2" class="hidden">
-          <button
-            id="resumeBack"
-            class="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition mb-4"
-          >
-            <i class="bi bi-arrow-left"></i> <span>Back</span>
-          </button>
-          <h3 class="font-semibold text-lg mb-1.5">Choose a language</h3>
-          <p class="text-sm text-muted-foreground mb-5" id="resumeStep2Sub"></p>
-          <div class="grid grid-cols-2 gap-3">
-            <button class="resume-lang card p-4 text-left hover:bg-muted transition" data-lang="en">
-              <span class="text-sm font-medium">English</span>
-            </button>
-            <button class="resume-lang card p-4 text-left hover:bg-muted transition" data-lang="fa">
-              <span class="text-sm font-medium">فارسی</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PWA INSTALL BANNER -->
-    <div
-      id="installBanner"
-      class="fixed inset-x-4 bottom-4 z-50 hidden sm:left-auto sm:right-4 sm:w-80"
-      role="dialog"
-      aria-label="Install app"
-    >
-      <div class="card p-4 flex items-start gap-3 shadow-2xl shadow-black/40">
-        <span
-          class="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-accent shrink-0"
-        >
-          <i class="bi bi-download"></i>
-        </span>
-        <div class="flex-1 min-w-0">
-          <h3 class="text-sm font-semibold mb-0.5">Install this app</h3>
-          <p class="text-xs text-muted-foreground leading-relaxed mb-3">
-            Add Aydope to your home screen for quick, offline-friendly access.
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="home" aria-labelledby="h1" data-hero>
+        <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <h1 id="h1" data-split>Websites that load fast, read clearly and get found.</h1>
+          <p class="lead">
+            I design and build business websites, landing pages and web apps with clean code and
+            technical SEO built in, from first sketch to a live URL.
           </p>
-          <div class="flex gap-2">
-            <button id="installBtn" class="btn btn-primary !h-8 !px-3 !text-xs">Install</button>
-            <button id="installDismiss" class="btn btn-ghost !h-8 !px-3 !text-xs">Not now</button>
-          </div>
         </div>
-        <button id="installClose" class="btn-ghost !h-7 !w-7 !p-0 shrink-0" aria-label="Close">
-          <i class="bi bi-x-lg text-sm"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- UPDATE AVAILABLE MODAL -->
-    <div
-      id="updateOverlay"
-      class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-sm px-5"
-    >
-      <div
-        class="card w-full max-w-sm p-6"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="updateTitle"
-      >
-        <span
-          class="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-accent mb-4"
-        >
-          <i class="bi bi-arrow-repeat"></i>
-        </span>
-        <h3 id="updateTitle" class="font-semibold text-lg mb-1.5">A new version is available</h3>
-        <p class="text-sm text-muted-foreground mb-5">
-          This site was updated. Reload to get the latest version.
-        </p>
-        <div class="flex gap-2">
-          <button id="updateReloadBtn" class="btn btn-primary flex-1 relative">
-            <span id="updateReloadSpinner" class="spinner hidden" aria-hidden="true"></span>
-            <span id="updateReloadLabel">Reload now</span>
-          </button>
-          <button id="updateLaterBtn" class="btn btn-outline flex-1">Later</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- CONSULTATION REQUEST MODAL -->
-    <div
-      id="consultOverlay"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-5"
-    >
-      <div
-        class="card w-full max-w-sm p-6 relative"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="consultTitle"
-      >
+        <p class="hint" aria-hidden="true"><span>scroll to explore</span><i></i></p>
         <button
-          id="consultClose"
-          class="absolute top-3.5 right-3.5 btn-ghost !h-8 !w-8 !p-0"
-          aria-label="Close"
+          class="motion"
+          type="button"
+          aria-pressed="false"
+          hidden
+          data-pause="Pause motion"
+          data-play="Play motion"
         >
-          <i class="bi bi-x-lg"></i>
+          <span class="mi" aria-hidden="true"></span><span class="mt">Pause motion</span>
         </button>
-        <h3 id="consultTitle" class="font-semibold text-lg mb-1.5">Request a consultation</h3>
-        <p class="text-sm text-muted-foreground mb-5">
-          Tell me a bit about it and I'll get back to you as soon as I can.
-        </p>
-        <form id="consultForm" class="grid gap-4">
-          <div>
-            <label class="text-xs text-muted-foreground mb-1.5 block" for="consult-name"
-              >Name</label
-            >
-            <input id="consult-name" class="input" type="text" placeholder="Your name" required />
-          </div>
-          <div>
-            <label class="text-xs text-muted-foreground mb-1.5 block" for="consult-phone"
-              >Phone</label
-            >
-            <input
-              id="consult-phone"
-              class="input"
-              type="tel"
-              placeholder="+98 9xx xxx xxxx"
-              required
-            />
-          </div>
-          <div>
-            <label class="text-xs text-muted-foreground mb-1.5 block" for="consult-area"
-              >Work area</label
-            >
-            <select id="consult-area" class="input" required>
-              <option value="" disabled selected>Select an area</option>
-              <option value="Frontend development">Frontend development</option>
-              <option value="Backend development">Backend development</option>
-              <option value="Full-stack project">Full-stack project</option>
-              <option value="API / backend consulting">API / backend consulting</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary w-full">
-            <span>Send request</span> <i class="bi bi-send"></i>
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- PROJECT DETAILS MODAL -->
-    <div
-      id="projectOverlay"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-6"
-    >
-      <div
-        class="card w-full max-w-2xl max-h-full overflow-y-auto p-6 relative"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="projectTitle"
-      >
-        <button
-          id="projectClose"
-          class="absolute top-3.5 right-3.5 btn-ghost !h-8 !w-8 !p-0"
-          aria-label="Close"
-        >
-          <i class="bi bi-x-lg"></i>
-        </button>
-        <div class="flex items-center gap-3 mb-5 pr-8">
-          <span
-            class="w-10 h-10 shrink-0 rounded-md bg-muted flex items-center justify-center text-accent"
-          >
-            <i id="projectIcon" class="bi"></i>
-          </span>
-          <div class="min-w-0">
-            <h3 id="projectTitle" class="font-semibold text-lg leading-tight"></h3>
-            <span id="projectKind" class="text-xs text-muted-foreground"></span>
-          </div>
-        </div>
-        <div
-          id="projectPreview"
-          class="aspect-video w-full rounded-md overflow-hidden bg-muted border border-border mb-5"
-        ></div>
-        <p id="projectDescription" class="text-sm text-muted-foreground leading-relaxed mb-4"></p>
-        <ul
-          id="projectHighlights"
-          class="text-sm text-muted-foreground leading-relaxed list-disc pl-5 mb-5"
-        ></ul>
-        <div id="projectStack" class="flex flex-wrap gap-1.5 mb-6"></div>
-        <div id="projectLinks" class="flex flex-wrap gap-3"></div>
-      </div>
-    </div>
-
-    <main id="home">
-      <!-- HERO -->
-      <section class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-grid pointer-events-none"></div>
-        <div class="max-w-5xl mx-auto px-5 md:px-6 pt-16 pb-20 md:pt-24 md:pb-28 relative">
-          <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div class="fade-up">
-              <span class="badge mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>Open to opportunities</span>
-              </span>
-
-              <h1 class="text-4xl md:text-5xl font-bold leading-[1.15] mb-5 max-w-md">
-                Amin Sadeghi, MERN stack developer.
-              </h1>
-
-              <p class="text-muted-foreground text-base leading-relaxed max-w-md mb-8">
-                I build web applications end to end: REST APIs and data models on the back end,
-                React interfaces on the front end. Based in Iran, currently learning Nest.js to go
-                deeper on structured, production-style back ends.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-3">
-                <a href="#work" class="btn btn-primary">View projects</a>
-                <a href="/id/" class="btn btn-outline">
-                  <span>Digital ID</span>
-                  <i class="bi bi-person-vcard"></i>
-                </a>
-                <button id="resumeBtnHero" class="btn btn-outline">
-                  <span>View resume</span>
-                  <i class="bi bi-file-earmark-arrow-down"></i>
-                </button>
-              </div>
-
-              <div class="flex items-center gap-5 mt-9 text-lg text-muted-foreground">
-                <a
-                  href="https://github.com/aydope"
-                  class="hover:text-foreground transition"
-                  aria-label="GitHub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-github"></i
-                ></a>
-                <a
-                  href="https://www.linkedin.com/in/mohammad-amin-sadeghi"
-                  class="hover:text-foreground transition"
-                  aria-label="LinkedIn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-linkedin"></i
-                ></a>
-                <a
-                  href="https://instagram.com/aydope.dev"
-                  class="hover:text-foreground transition"
-                  aria-label="Instagram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-instagram"></i
-                ></a>
-                <a
-                  href="https://x.com/_aydope"
-                  class="hover:text-foreground transition"
-                  aria-label="X (Twitter)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-twitter-x"></i
-                ></a>
-                <a
-                  href="https://t.me/aydope"
-                  class="hover:text-foreground transition"
-                  aria-label="Telegram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-telegram"></i
-                ></a>
-              </div>
-            </div>
-
-            <div class="fade-up" style="animation-delay: 0.1s">
-              <div class="card p-0 overflow-hidden shadow-2xl shadow-black/40">
-                <div class="flex items-center gap-1.5 px-4 py-3 border-b border-border">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
-                  <span class="ml-3 text-xs text-muted-foreground font-mono">zsh</span>
-                </div>
-                <pre
-                  id="terminal"
-                  class="font-mono text-[12px] sm:text-[13px] leading-relaxed p-4 sm:p-5 h-72 overflow-hidden whitespace-pre-wrap break-words text-muted-foreground"
-                ></pre>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
-
-      <!-- ABOUT -->
-      <section
-        id="about"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <div class="grid lg:grid-cols-5 gap-12">
-          <div class="lg:col-span-3">
-            <h2 class="text-2xl md:text-3xl font-bold mb-5">About</h2>
-
-            <p class="text-muted-foreground leading-relaxed mb-4">
-              My main focus is backend development, especially building REST APIs, authentication
-              systems, database-driven applications, and real-time features. I also work with React
-              and enjoy building complete products from the backend to the frontend.
+      <section class="intro" aria-labelledby="in-h">
+        <div class="wrap intro-g">
+          <h2 class="eyebrow" id="in-h">Clear ideas, built to last</h2>
+          <div class="intro-r">
+            <p class="scrub" data-scrub>
+              Most small business sites are slow, generic and invisible on search. I build them like
+              products: a clear structure, honest copy, fast pages and markup that search engines
+              can read. One person, from first sketch to a live URL.
             </p>
-            <p class="text-muted-foreground leading-relaxed mb-8">
-              I've built several projects to develop my practical experience, including REST APIs,
-              authentication systems, management platforms, and web applications. I care about clean
-              code, good architecture, problem-solving, and building things that are actually
-              useful.
-            </p>
-            <p class="text-muted-foreground leading-relaxed mb-8">
-              I haven't held a formal software development position yet, so my public code and
-              practical projects are the best evidence of my skills. I'm currently looking for an
-              opportunity to contribute to real-world projects, collaborate with a development team,
-              and continue developing my skills as a software developer.
-            </p>
-
-            <div class="grid grid-cols-3 gap-3 mb-8">
-              <div class="card px-4 py-3.5">
-                <span class="text-xl font-bold block">1+</span>
-                <span class="text-muted-foreground text-xs">year learning</span>
-              </div>
-              <div class="card px-4 py-3.5">
-                <span class="text-xl font-bold block">4+</span>
-                <span class="text-muted-foreground text-xs">projects built</span>
-              </div>
-              <div class="card px-4 py-3.5">
-                <span class="text-xl font-bold block">Remote</span>
-                <span class="text-muted-foreground text-xs">or in Tehran</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <span class="flex items-center gap-2 text-muted-foreground"
-                ><i class="bi bi-person text-foreground/70"></i>Amin Sadeghi</span
-              >
-              <span class="flex items-center gap-2 text-muted-foreground"
-                ><i class="bi bi-pin-map text-foreground/70"></i
-                ><span>Remote / Tehran, Iran</span></span
-              >
-              <span class="flex items-center gap-2 text-muted-foreground"
-                ><i class="bi bi-envelope text-foreground/70"></i
-                ><span>amin0xa1b@gmail.com</span></span
-              >
-            </div>
-          </div>
-
-          <div class="lg:col-span-2">
-            <ol class="relative border-l border-border ml-1">
-              <li class="pl-6 pb-8">
-                <span class="absolute -left-[5px] mt-1.5 w-2.5 h-2.5 rounded-full bg-accent"></span>
-                <span class="font-mono text-xs text-muted-foreground">2026</span>
-                <h4 class="font-semibold mt-1 mb-1.5">Building projects</h4>
-                <p class="text-sm text-muted-foreground leading-relaxed mb-2.5">
-                  Building full-stack apps with React, Node.js, Express and MongoDB - learning
-                  through hands-on, real-world projects.
-                </p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="badge !py-1">React</span><span class="badge !py-1">Node.js</span
-                  ><span class="badge !py-1">MongoDB</span>
-                </div>
-              </li>
-              <li class="pl-6 pb-8">
-                <span class="absolute -left-[5px] mt-1.5 w-2.5 h-2.5 rounded-full bg-border"></span>
-                <span class="font-mono text-xs text-muted-foreground">2026</span>
-                <h4 class="font-semibold mt-1 mb-1.5">Back-end deep dive</h4>
-                <p class="text-sm text-muted-foreground leading-relaxed mb-2.5">
-                  Strengthened Express.js and Fastify, built REST APIs with proper database design
-                  in MongoDB, and I'm now learning Nest.js.
-                </p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="badge !py-1">Express.js</span><span class="badge !py-1">Fastify</span
-                  ><span class="badge !py-1">REST APIs</span>
-                </div>
-              </li>
-              <li class="pl-6">
-                <span class="absolute -left-[5px] mt-1.5 w-2.5 h-2.5 rounded-full bg-border"></span>
-                <span class="font-mono text-xs text-muted-foreground">2025</span>
-                <h4 class="font-semibold mt-1 mb-1.5">Web dev beginnings</h4>
-                <p class="text-sm text-muted-foreground leading-relaxed mb-2.5">
-                  Started with HTML, CSS and JavaScript, and built my first static sites.
-                </p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="badge !py-1">HTML5</span><span class="badge !py-1">CSS3</span
-                  ><span class="badge !py-1">JavaScript</span>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section
-        id="skills"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">Skills</h2>
-        <p class="text-muted-foreground text-sm mb-10">Technologies I work with regularly.</p>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-window text-muted-foreground"></i><span>Frontend</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">HTML5</span><span class="badge">CSS3</span>
-              <span class="badge">JavaScript</span> <span class="badge">TypeScript</span>
-              <span class="badge">React</span><span class="badge">Tailwind CSS</span>
-              <span class="badge !border-accent/40 !text-accent"
-                ><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Next.js</span
-              >
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-hdd-network text-muted-foreground"></i><span>Backend</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">Node.js</span><span class="badge">Express.js</span>
-              <span class="badge !border-accent/40 !text-accent"
-                ><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Nest.js</span
-              >
-              <span class="badge">Fastify</span><span class="badge">RESTful API Design</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-database text-muted-foreground"></i><span>Database</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">MongoDB</span><span class="badge">Mongoose ODM</span>
-              <span class="badge">Schema Design</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-shield-lock text-muted-foreground"></i
-              ><span>Auth &amp; Security</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">JWT Authentication</span>
-              <span class="badge">Session-Based Auth</span> <span class="badge">RBAC</span>
-              <span class="badge">Password Hashing</span> <span class="badge">PBAC</span>
-              <span class="badge">Input Validation</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-diagram-3 text-muted-foreground"></i
-              ><span>Architecture &amp; Patterns</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">MVC Architecture</span
-              ><span class="badge">Modular Architecture</span>
-              <span class="badge">Service/Repository Pattern</span>
-              <span class="badge">Centralized Error Handling</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-broadcast text-muted-foreground"></i><span>Real-Time</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">WebSocket</span><span class="badge">Socket.io</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-tools text-muted-foreground"></i><span>Tools &amp; Deployment</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">Git</span><span class="badge">GitHub</span
-              ><span class="badge">GitLab</span> <span class="badge">Postman</span
-              ><span class="badge">Railway</span><span class="badge">Render</span>
-            </div>
-          </div>
-          <div class="card p-5">
-            <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
-              <i class="bi bi-stars text-muted-foreground"></i><span>Other Skills</span>
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">Progressive Web Apps (PWA)</span
-              ><span class="badge">Service Workers</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- EDUCATION -->
-      <section
-        id="education"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">Education</h2>
-        <p class="text-muted-foreground text-sm mb-10">
-          Formal education plus self-directed study.
-        </p>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="card p-5 flex gap-4">
-            <span
-              class="w-10 h-10 shrink-0 rounded-md bg-muted flex items-center justify-center text-accent"
-            >
-              <i class="bi bi-mortarboard"></i>
-            </span>
-            <div>
-              <h3 class="font-medium text-sm mb-1">Associate degree in Software</h3>
-              <p class="text-xs text-muted-foreground leading-relaxed mb-1">
-                University of Applied Science and Technology (UAST)
-              </p>
-              <p class="text-sm text-muted-foreground leading-relaxed">
-                Formal foundation in software development, alongside the MERN stack I learned
-                through projects.
-              </p>
-            </div>
-          </div>
-          <div class="card p-5 flex gap-4">
-            <span
-              class="w-10 h-10 shrink-0 rounded-md bg-muted flex items-center justify-center text-accent"
-            >
-              <i class="bi bi-journal-code"></i>
-            </span>
-            <div>
-              <h3 class="font-medium text-sm mb-1">Self-directed MERN stack study</h3>
-              <p class="text-xs text-muted-foreground leading-relaxed mb-1">2025 - present</p>
-              <p class="text-sm text-muted-foreground leading-relaxed">
-                Learning full-stack development through documentation, courses and building real
-                projects.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- WORK -->
-      <section
-        id="work"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">Work</h2>
-        <p class="text-muted-foreground text-sm mb-10">
-          Selected projects. Click one for details and a live preview.
-        </p>
-
-        <div id="projectGrid" class="grid md:grid-cols-2 gap-5"></div>
-      </section>
-
-      <!-- SERVICES -->
-      <section
-        id="services"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">Services</h2>
-        <p class="brand-tagline text-sm mb-10">Develop. Design. Deploy.</p>
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="card p-5">
-            <span class="service-icon mb-4"><i class="bi bi-window"></i></span>
-            <h3 class="font-medium text-sm mb-1.5">Frontend development</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              Responsive React interfaces, built from your design or from scratch, with clean and
-              accessible markup.
-            </p>
-          </div>
-          <div class="card p-5">
-            <span class="service-icon mb-4"><i class="bi bi-hdd-network"></i></span>
-            <h3 class="font-medium text-sm mb-1.5">Backend and APIs</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              REST APIs with Node.js, Express and MongoDB: data models, authentication, validation
-              and error handling.
-            </p>
-          </div>
-          <div class="card p-5">
-            <span class="service-icon mb-4"><i class="bi bi-rocket-takeoff"></i></span>
-            <h3 class="font-medium text-sm mb-1.5">Full MERN products</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              From idea to a live URL. I plan the data, build both sides and deploy the result.
-            </p>
-          </div>
-        </div>
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <button id="consultBtnHero" class="btn btn-primary">
-            <span>Request a consultation</span> <i class="bi bi-arrow-up-right"></i>
-          </button>
-          <span class="text-xs text-muted-foreground"
-            >I will tell you upfront what fits my current experience.</span
-          >
-        </div>
-      </section>
-
-      <!-- GITHUB ACTIVITY -->
-      <section
-        id="github"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
-          <div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2">GitHub activity</h2>
-
-            <p class="text-muted-foreground text-sm">Pulled live from the GitHub API.</p>
-          </div>
-
-          <a
-            id="gh-profile-link"
-            href="https://github.com/aydope"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-accent hover:underline"
-          >
-            View GitHub profile ↗
-          </a>
-        </div>
-
-        <!-- Profile -->
-        <div class="card p-5 md:p-6 mb-5">
-          <div class="flex items-start gap-4">
-            <img
-              id="gh-avatar"
-              src=""
-              alt="GitHub avatar"
-              class="w-16 h-16 rounded-full object-cover shrink-0"
-              loading="lazy"
-              hidden
-            />
-
-            <div class="min-w-0 flex-1">
-              <h3 id="gh-name" class="font-bold text-lg">—</h3>
-
-              <p id="gh-bio" class="text-sm text-muted-foreground mt-1">—</p>
-
-              <div class="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-xs text-muted-foreground">
-                <span id="gh-location">—</span>
-                <span id="gh-hireable">—</span>
-              </div>
-
-              <a
-                id="gh-twitter"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-block text-xs text-accent mt-3 hover:underline"
-                hidden
+            <div class="intro-act">
+              <a class="pillb pillb-dark pillb-lg" href="/#process"
+                ><span>How it works</span
+                ><span class="dotc"
+                  ><svg
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M4 12 12 4M5.5 4H12v6.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></a>
+              <a class="reel" href="/#work" aria-label="See work"
+                ><span class="reel-bg" aria-hidden="true"></span><span class="reel-t">See work</span
+                ><span class="reel-i" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span
               ></a>
             </div>
-          </div>
-        </div>
-
-        <!-- GitHub Stats -->
-        <div id="githubStats" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div class="card p-5 text-center">
-            <span class="text-2xl font-bold block" id="gh-repos">—</span>
-            <span class="text-muted-foreground text-xs">public repos</span>
-          </div>
-
-          <div class="card p-5 text-center">
-            <span class="text-2xl font-bold block" id="gh-followers">—</span>
-            <span class="text-muted-foreground text-xs">followers</span>
-          </div>
-
-          <div class="card p-5 text-center">
-            <span class="text-2xl font-bold block" id="gh-following">—</span>
-            <span class="text-muted-foreground text-xs">following</span>
-          </div>
-
-          <div class="card p-5 text-center">
-            <span class="text-2xl font-bold block" id="gh-since">—</span>
-            <span class="text-muted-foreground text-xs">member since</span>
-          </div>
-        </div>
-
-        <!-- API Error -->
-        <p id="gh-error" class="text-xs text-red-400 mt-4 hidden" role="alert" aria-live="polite">
-          Failed to load GitHub data. Please try again later.
-        </p>
-      </section>
-
-      <!-- NOW -->
-      <section
-        id="now"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">Now</h2>
-        <p class="text-muted-foreground text-sm mb-10">What I'm focused on at the moment.</p>
-
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div class="card p-5">
-            <i class="bi bi-diagram-3 text-accent text-lg mb-3 block"></i>
-            <h3 class="font-medium text-sm mb-1.5">Learning NestJs and Next.js</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">
-              Going deeper into structured, production-style back ends.
-            </p>
-          </div>
-          <div class="card p-5">
-            <i class="bi bi-plug text-accent text-lg mb-3 block"></i>
-            <h3 class="font-medium text-sm mb-1.5">REST APIs &amp; WebSockets</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">
-              Practicing real-time features with Socket.io.
-            </p>
-          </div>
-          <div class="card p-5">
-            <i class="bi bi-briefcase text-accent text-lg mb-3 block"></i>
-            <h3 class="font-medium text-sm mb-1.5">Looking for my next role</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">
-              Open to opportunities, freelance work and collaborations.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section
-        id="faq"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-20 border-t border-border"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold mb-2">FAQ</h2>
-        <p class="text-muted-foreground text-sm mb-10">Common questions I get asked.</p>
-
-        <div class="max-w-2xl divide-y divide-border border-y border-border" id="faqList">
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">Are you available for work right now?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              Yes. I'm open to opportunities, freelance projects and collaborations, remote or in
-              Tehran, and I can start right away.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">Do you work more on frontend or backend?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              Both, but my stronger experience is in backend development with Node.js, Express.js,
-              and MongoDB. On the frontend, I work with React, Next.js, and Tailwind CSS.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">Do you have a resume I can download?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              Yes - use the "Resume" button in the header or hero. You can choose a backend- or
-              frontend-focused version, in English or Persian.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">What's the best way to reach you?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              Email is fastest, or send a message on LinkedIn - both are checked daily.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">Do you have professional experience?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              I haven't held a formal software development position or taken on freelance clients
-              yet. However, I've built practical projects that demonstrate my skills. You can
-              explore the projects and their source code on GitHub in the Work section.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">What timezone and working hours?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              I'm in Tehran (UTC+3:30) and flexible on hours, so I can overlap with most European
-              working days.
-            </div>
-          </div>
-          <div class="faq-item py-1">
-            <button
-              class="faq-trigger w-full flex items-center justify-between text-left py-4 gap-4"
-              aria-expanded="false"
-            >
-              <span class="font-medium text-sm">How do payment and contracts work?</span>
-              <i class="bi bi-plus faq-icon text-muted-foreground"></i>
-            </button>
-            <div class="faq-panel hidden pb-4 text-sm text-muted-foreground leading-relaxed">
-              I'm based in Iran, so I prefer to discuss payment methods and contract terms upfront.
-              I'm open to receiving payments through cryptocurrency wallets, including USDT (Tether)
-              and ETH (Ethereum), as well as other widely used cryptocurrencies. I'm happy to agree
-              on the details before any work begins.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section
-        id="contact"
-        class="max-w-5xl mx-auto px-5 md:px-6 py-16 md:py-24 border-t border-border"
-      >
-        <div class="card p-6 md:p-10">
-          <div class="grid md:grid-cols-5 gap-10">
-            <div class="md:col-span-2">
-              <h2 class="text-2xl md:text-3xl font-bold mb-3">Get in touch</h2>
-              <p class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Have a project in mind, or a role that fits? I'd like to hear about it.
-              </p>
-              <button id="consultBtnContact" class="btn btn-outline !h-9 !text-xs mb-6">
-                <span>Or request a consultation</span>
-                <i class="bi bi-arrow-up-right"></i>
-              </button>
-
-              <div class="space-y-4 mb-7 text-sm">
-                <a href="mailto:amin0xa1b@gmail.com" class="flex items-center gap-3 group">
-                  <span
-                    class="w-9 h-9 rounded-md bg-muted flex items-center justify-center text-muted-foreground group-hover:text-accent transition"
-                    ><i class="bi bi-envelope"></i
-                  ></span>
-                  <span class="group-hover:text-accent transition">amin0xa1b@gmail.com</span>
-                </a>
-                <a href="tel:+989915867462" class="flex items-center gap-3 group">
-                  <span
-                    class="w-9 h-9 rounded-md bg-muted flex items-center justify-center text-muted-foreground group-hover:text-accent transition"
-                    ><i class="bi bi-telephone"></i
-                  ></span>
-                  <span class="group-hover:text-accent transition">+98 991 586 7462</span>
-                </a>
-                <div class="flex items-center gap-3">
-                  <span
-                    class="w-9 h-9 rounded-md bg-muted flex items-center justify-center text-muted-foreground"
-                    ><i class="bi bi-geo-alt"></i
-                  ></span>
-                  <span>Remote / Tehran, Iran</span>
-                </div>
-              </div>
-
-              <div class="flex gap-2">
-                <a
-                  href="https://github.com/aydope"
-                  class="btn btn-outline !h-10 !w-10 !p-0"
-                  aria-label="GitHub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-github"></i
-                ></a>
-                <a
-                  href="https://www.linkedin.com/in/mohammad-amin-sadeghi"
-                  class="btn btn-outline !h-10 !w-10 !p-0"
-                  aria-label="LinkedIn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-linkedin"></i
-                ></a>
-                <a
-                  href="https://instagram.com/aydope.dev"
-                  class="btn btn-outline !h-10 !w-10 !p-0"
-                  aria-label="Instagram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-instagram"></i
-                ></a>
-                <a
-                  href="https://x.com/_aydope"
-                  class="btn btn-outline !h-10 !w-10 !p-0"
-                  aria-label="X (Twitter)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-twitter-x"></i
-                ></a>
-                <a
-                  href="https://t.me/aydope"
-                  class="btn btn-outline !h-10 !w-10 !p-0"
-                  aria-label="Telegram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="bi bi-telegram"></i
-                ></a>
-              </div>
-            </div>
-
-            <form class="md:col-span-3 grid gap-4" id="contactForm">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="text-xs text-muted-foreground mb-1.5 block" for="cf-name"
-                    >Name</label
-                  >
-                  <input id="cf-name" class="input" type="text" placeholder="Your name" required />
-                </div>
-                <div>
-                  <label class="text-xs text-muted-foreground mb-1.5 block" for="cf-email"
-                    >Email</label
-                  >
-                  <input
-                    id="cf-email"
-                    class="input"
-                    type="email"
-                    placeholder="you@email.com"
-                    required
-                  />
-                </div>
+            <dl class="stats">
+              <div>
+                <dt>Projects with public source code</dt>
+                <dd><span data-count="4">4</span></dd>
               </div>
               <div>
-                <label class="text-xs text-muted-foreground mb-1.5 block" for="cf-msg"
-                  >Message</label
-                >
-                <textarea
-                  id="cf-msg"
-                  class="input"
-                  rows="4"
-                  placeholder="What are you building?"
-                  required
-                ></textarea>
+                <dt>Services, from landing pages to APIs</dt>
+                <dd><span data-count="7">7</span></dd>
               </div>
-              <button type="submit" class="btn btn-primary w-full sm:w-auto justify-self-start">
-                <span>Send message</span> <i class="bi bi-send"></i>
-              </button>
-              <p class="text-xs text-muted-foreground -mt-1">
-                Sent straight to me. If that fails, your email app opens as a backup.
+              <div>
+                <dt>Steps from brief to launch</dt>
+                <dd><span data-count="3">3</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <div class="band" aria-hidden="true" data-prog>
+        <div class="band-row">
+          <div>
+            <span>Design</span><i></i><span>Build</span><i></i><span>Launch</span><i></i
+            ><span>Get found</span><i></i><span>Design</span><i></i><span>Build</span><i></i
+            ><span>Launch</span><i></i><span>Get found</span><i></i><span>Design</span><i></i
+            ><span>Build</span><i></i><span>Launch</span><i></i><span>Get found</span><i></i>
+          </div>
+        </div>
+        <div class="band-row rev">
+          <div>
+            <span>Design</span><i></i><span>Build</span><i></i><span>Launch</span><i></i
+            ><span>Get found</span><i></i><span>Design</span><i></i><span>Build</span><i></i
+            ><span>Launch</span><i></i><span>Get found</span><i></i><span>Design</span><i></i
+            ><span>Build</span><i></i><span>Launch</span><i></i><span>Get found</span><i></i>
+          </div>
+        </div>
+      </div>
+      <section id="work" class="work" aria-labelledby="wk-h">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="wk-h" class="h-md">Featured work</h2>
+            <p class="sub">
+              Personal projects with public source code. Open one and judge the details yourself.
+            </p>
+          </div>
+          <ul class="projs">
+            <li class="proj">
+              <a
+                class="proj-img"
+                href="https://aydope.github.io/shopika/"
+                rel="noopener"
+                data-cursor="View"
+                tabindex="-1"
+                aria-hidden="true"
+                ><img
+                  src="/src/assets/previews/shopika.webp"
+                  width="1200"
+                  height="1278"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  data-par="0.1"
+              /></a>
+              <div class="proj-b">
+                <p class="tags">web • design • development • UI</p>
+                <h3>Shopika</h3>
+                <p class="d">
+                  A responsive shopping platform with product browsing, a user dashboard and an
+                  admin dashboard.
+                </p>
+                <p class="tech" dir="ltr">UI template • React, TypeScript</p>
+                <p class="acts">
+                  <button type="button" class="pillb pillb-line" data-project-open>Details</button>
+                  <a
+                    class="pillb pillb-line"
+                    href="https://aydope.github.io/shopika/"
+                    rel="noopener"
+                    >Live demo</a
+                  ><a
+                    class="pillb pillb-line"
+                    href="https://github.com/aydope/shopika"
+                    rel="noopener"
+                    >Source code</a
+                  >
+                </p>
+              </div>
+            </li>
+            <li class="proj">
+              <a
+                class="proj-img"
+                href="https://aydope.github.io/farmaan/"
+                rel="noopener"
+                data-cursor="View"
+                tabindex="-1"
+                aria-hidden="true"
+                ><img
+                  src="/src/assets/previews/farmaan.webp"
+                  width="891"
+                  height="668"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  data-par="0.1"
+              /></a>
+              <div class="proj-b">
+                <p class="tags">web • design • development • animation</p>
+                <h3>Farmaan</h3>
+                <p class="d">
+                  A Persian-first task manager with a minimal flow: add a task, finish it, move on.
+                </p>
+                <p class="tech" dir="ltr">Web app • HTML, Tailwind CSS, jQuery, GSAP</p>
+                <p class="acts">
+                  <button type="button" class="pillb pillb-line" data-project-open>Details</button>
+                  <a
+                    class="pillb pillb-line"
+                    href="https://aydope.github.io/farmaan/"
+                    rel="noopener"
+                    >Live demo</a
+                  ><a
+                    class="pillb pillb-line"
+                    href="https://github.com/aydope/farmaan"
+                    rel="noopener"
+                    >Source code</a
+                  >
+                </p>
+              </div>
+            </li>
+            <li class="proj">
+              <a
+                class="proj-img"
+                href="https://aydope.github.io/weather-app/"
+                rel="noopener"
+                data-cursor="View"
+                tabindex="-1"
+                aria-hidden="true"
+                ><img
+                  src="/src/assets/previews/aftab.webp"
+                  width="1200"
+                  height="1086"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  data-par="0.1"
+              /></a>
+              <div class="proj-b">
+                <p class="tags">web • design • development</p>
+                <h3>Weather App</h3>
+                <p class="d">
+                  A clean, responsive weather interface with typed components and live conditions.
+                </p>
+                <p class="tech" dir="ltr">Web app • React, TypeScript</p>
+                <p class="acts">
+                  <button type="button" class="pillb pillb-line" data-project-open>Details</button>
+                  <a
+                    class="pillb pillb-line"
+                    href="https://aydope.github.io/weather-app/"
+                    rel="noopener"
+                    >Live demo</a
+                  ><a
+                    class="pillb pillb-line"
+                    href="https://github.com/aydope/weather-app"
+                    rel="noopener"
+                    >Source code</a
+                  >
+                </p>
+              </div>
+            </li>
+            <li class="proj">
+              <a
+                class="proj-img"
+                href="https://aydope.github.io/id/"
+                rel="noopener"
+                data-cursor="View"
+                tabindex="-1"
+                aria-hidden="true"
+                ><img
+                  src="/src/assets/previews/id.webp"
+                  width="759"
+                  height="474"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  data-par="0.1"
+              /></a>
+              <div class="proj-b">
+                <p class="tags">web • design • development</p>
+                <h3>Digital ID</h3>
+                <p class="d">
+                  A one-page digital identity card with links and contact details, no build step.
+                </p>
+                <p class="tech" dir="ltr">Profile page • HTML, CSS, JavaScript</p>
+                <p class="acts">
+                  <button type="button" class="pillb pillb-line" data-project-open>Details</button>
+                  <a class="pillb pillb-line" href="https://aydope.github.io/id/" rel="noopener"
+                    >Live demo</a
+                  ><a class="pillb pillb-line" href="https://github.com/aydope/id" rel="noopener"
+                    >Source code</a
+                  >
+                </p>
+              </div>
+            </li>
+          </ul>
+          <p class="more">
+            <a class="pillb pillb-dark pillb-lg" href="/portfolio/#work"
+              ><span>See every project</span
+              ><span class="dotc"
+                ><svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M4 12 12 4M5.5 4H12v6.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></span
+            ></a>
+          </p>
+        </div>
+      </section>
+      <section id="services" class="services" aria-labelledby="sv-h">
+        <div class="wrap">
+          <div class="about">
+            <h2 id="sv-h" class="h-lg" data-split>Where ideas become fast, findable websites</h2>
+            <div class="about-t">
+              <p>
+                I do not chase trends or ship the same template to everyone. I build clear,
+                distinctive sites that reflect your business, load fast and are easy for people and
+                search engines to read.
               </p>
+              <p>
+                One person plans, designs, codes and deploys, so nothing gets lost between a
+                designer, a developer and an SEO checklist.
+              </p>
+            </div>
+          </div>
+          <h3 class="eyebrow sv-l">What I build</h3>
+          <ul class="svc">
+            <li>
+              <span class="num">01</span>
+              <h3>Landing pages</h3>
+              <p>
+                One page with one goal. A clear message, fast loading and a form that works, ready
+                for ads and search.
+              </p>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <h3>Business websites</h3>
+              <p>
+                Multi-page sites for companies and studios, with a clean structure you can keep
+                growing.
+              </p>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <h3>Web apps</h3>
+              <p>
+                Dashboards, portals and internal tools built full stack with React, Node.js and
+                MongoDB.
+              </p>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <h3>Backend and APIs</h3>
+              <p>
+                REST APIs with authentication, validation and proper error handling, built and
+                tested with Postman.
+              </p>
+            </li>
+            <li>
+              <span class="num">05</span>
+              <h3>Redesigns</h3>
+              <p>Rebuild a slow or dated site and keep the pages that already bring visitors.</p>
+            </li>
+            <li>
+              <span class="num">06</span>
+              <h3>Technical SEO</h3>
+              <p>
+                Semantic markup, metadata, structured data, sitemaps and clean URLs, set up before
+                launch.
+              </p>
+            </li>
+            <li>
+              <span class="num">07</span>
+              <h3>Speed and PWA</h3>
+              <p>
+                Lean pages, lazy-loaded images and installable, offline-friendly apps with service
+                workers.
+              </p>
+            </li>
+            <li class="svc-cta">
+              <a href="/#contact"
+                ><span>Let's talk</span
+                ><span class="dotc"
+                  ><svg
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M4 12 12 4M5.5 4H12v6.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="world" aria-labelledby="wd-h" data-prog>
+        <div class="blob b1" aria-hidden="true"></div>
+        <div class="blob b2" aria-hidden="true"></div>
+        <div class="world-in">
+          <h2 id="wd-h" data-split>Step into a faster web and let your ideas run wild</h2>
+          <p class="eyebrow light">Built with</p>
+          <ul class="chips">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>Fastify</li>
+            <li>Nest.js</li>
+            <li>MongoDB</li>
+            <li>Tailwind CSS</li>
+            <li>GSAP</li>
+            <li>Postman</li>
+            <li>PWA</li>
+          </ul>
+        </div>
+      </section>
+      <div class="pale">
+        <section id="process" class="process" aria-labelledby="pr-h">
+          <div class="wrap">
+            <div class="head">
+              <h2 id="pr-h" class="h-md">Made for businesses. Open to anyone with an idea.</h2>
+              <p class="sub">
+                You get one person who plans, designs, codes and deploys, so nothing gets lost
+                between a designer, a developer and an SEO checklist.
+              </p>
+            </div>
+            <ol class="steps">
+              <li style="--i: 1">
+                <span class="step-n">01</span>
+                <div class="step-t">
+                  <h3>Brief</h3>
+                  <p>Tell me what the site must do and who it is for.</p>
+                </div>
+                <span class="tag">Scope and quote</span>
+              </li>
+              <li style="--i: 2">
+                <span class="step-n">02</span>
+                <div class="step-t">
+                  <h3>Build</h3>
+                  <p>
+                    I design and code it, with SEO and accessibility built in from the first commit.
+                  </p>
+                </div>
+                <span class="tag">Design and code</span>
+              </li>
+              <li style="--i: 3">
+                <span class="step-n">03</span>
+                <div class="step-t">
+                  <h3>Launch</h3>
+                  <p>We deploy to your domain, check every page and I hand over the code.</p>
+                </div>
+                <span class="tag">Live and handed over</span>
+              </li>
+            </ol>
+            <h3 class="eyebrow incl-l">Every site ships with</h3>
+            <ul class="incl">
+              <li>
+                <strong>Semantic HTML</strong
+                ><span
+                  >One clear heading outline per page, so people and crawlers read the same
+                  structure.</span
+                >
+              </li>
+              <li>
+                <strong>Metadata and social tags</strong
+                ><span
+                  >Title, description, canonical URL, Open Graph and Twitter cards on every
+                  page.</span
+                >
+              </li>
+              <li>
+                <strong>Structured data</strong
+                ><span>JSON-LD for your business, pages and FAQs, validated before launch.</span>
+              </li>
+              <li>
+                <strong>Sitemap and robots.txt</strong
+                ><span
+                  >Search engines find every page you want indexed and skip the ones you do
+                  not.</span
+                >
+              </li>
+              <li>
+                <strong>Responsive layouts</strong
+                ><span
+                  >Designed for small phones first, then scaled up to wide desktop screens.</span
+                >
+              </li>
+              <li>
+                <strong>Accessible by default</strong
+                ><span
+                  >Labelled forms, visible focus states, keyboard support and readable
+                  contrast.</span
+                >
+              </li>
+              <li>
+                <strong>Fast loading</strong
+                ><span
+                  >Lazy-loaded images, preloaded fonts and small scripts that respect Core Web
+                  Vitals.</span
+                >
+              </li>
+              <li>
+                <strong>Deployment and handover</strong
+                ><span
+                  >Your site goes live on your domain and you receive the full source code.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="faq" class="faq" aria-labelledby="fq-h">
+          <div class="wrap">
+            <div class="head">
+              <h2 id="fq-h" class="h-md">Questions, answered.</h2>
+              <p class="sub">
+                Anything else? Write to
+                <a href="mailto:amin0xa1b@gmail.com">amin0xa1b@gmail.com</a>. It goes straight to
+                the person building your site.
+              </p>
+            </div>
+            <div class="qa">
+              <details>
+                <summary><h3>How much does a website cost?</h3></summary>
+                <p>
+                  It depends on the number of pages, custom features and content. Send a short brief
+                  and I reply with a fixed quote and timeline before any work starts.
+                </p>
+              </details>
+              <details>
+                <summary><h3>How long does a project take?</h3></summary>
+                <p>
+                  A focused landing page needs far less time than a web app with accounts and a
+                  database. I give a realistic timeline together with the quote.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Will my site rank on Google?</h3></summary>
+                <p>
+                  Nobody can promise rankings. I control the technical side: semantic HTML,
+                  metadata, structured data, sitemaps and speed. Content quality and competition
+                  decide the rest, and I tell you what to write and what to measure.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Do you have client work to show?</h3></summary>
+                <p>
+                  Not yet. My public work is personal projects with open source code on GitHub. I
+                  tell you upfront what fits my current experience, and you can judge the code
+                  yourself.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Which technologies do you use?</h3></summary>
+                <p>
+                  HTML, CSS, JavaScript and TypeScript, React and Tailwind CSS on the front end, and
+                  Node.js, Express and MongoDB on the back end.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Can you build the backend too?</h3></summary>
+                <p>
+                  Yes. I build REST APIs with authentication, validation and error handling, and
+                  connect them to a React interface when you need a full product.
+                </p>
+              </details>
+              <details>
+                <summary><h3>How do payment and contracts work?</h3></summary>
+                <p>
+                  I am based in Iran, so we agree payment methods and contract terms before work
+                  begins. I accept USDT (Tether), ETH (Ethereum) and other widely used
+                  cryptocurrencies.
+                </p>
+              </details>
+              <details>
+                <summary><h3>Where are you based and when are you available?</h3></summary>
+                <p>
+                  I work remotely from Tehran in English and Persian, with flexible hours that
+                  overlap most European working days.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section id="contact" class="cta" aria-labelledby="ct-h">
+        <div class="wrap">
+          <p class="eyebrow light">Is your big idea ready to go live?</p>
+          <h2 id="ct-h" data-split>Let’s work together!</h2>
+          <div class="ct">
+            <div class="ct-info">
+              <p>Tell me what you need and I will reply with a fixed quote and a timeline.</p>
+              <p class="mail"><a href="mailto:amin0xa1b@gmail.com">amin0xa1b@gmail.com</a></p>
+              <ul class="quick">
+                <li>
+                  <button type="button" class="pillb pillb-ghost" data-copy="amin0xa1b@gmail.com">
+                    Copy email
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pillb pillb-ghost" data-share hidden>
+                    Share this site
+                  </button>
+                </li>
+              </ul>
+              <p class="localtime">It is <time id="tehran-time">--:--</time> in Tehran.</p>
+            </div>
+            <form
+              id="cf"
+              class="form"
+              novalidate
+              aria-label="Let's talk"
+              data-title="Website enquiry"
+              data-sending="Sending..."
+              data-sent="Message sent. I will reply by email soon."
+              data-fail="Could not send directly."
+              data-queued="Could not send right now. Your message is saved and will be retried automatically."
+              data-delivered="Your earlier message was delivered. Thank you!"
+              data-sentmsg="Message sent. I will reply by email soon."
+              data-mail="Open your email app"
+              data-or="or write to"
+            >
+              <div class="field">
+                <label for="cf-name">Name</label
+                ><input id="cf-name" name="name" autocomplete="name" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label
+                ><input
+                  id="cf-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="254"
+                  dir="ltr"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="cf-type">What do you need?</label
+                ><select id="cf-type" name="type">
+                  <option>Landing page</option>
+                  <option>Business website</option>
+                  <option>Web app</option>
+                  <option>Backend or API</option>
+                  <option>Redesign</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="cf-when">When do you need it?</label
+                  ><select id="cf-when" name="when">
+                    <option>As soon as possible</option>
+                    <option>In 2 to 4 weeks</option>
+                    <option>In 1 to 2 months</option>
+                    <option>Flexible</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cf-reply">Best way to reply</label
+                  ><select id="cf-reply" name="reply">
+                    <option>Email</option>
+                    <option>Telegram</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-msg">Message</label
+                ><textarea id="cf-msg" name="message" rows="5" maxlength="2000" required></textarea>
+                <p class="counter" id="cf-count" aria-hidden="true">0 / 2000</p>
+              </div>
+              <button class="pillb pillb-blue pillb-lg" type="submit">
+                <span>Send message</span
+                ><span class="dotc"
+                  ><svg
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M4 12 12 4M5.5 4H12v6.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </button>
+              <p id="cf-draft" class="draft" hidden>
+                Draft restored from your last visit.
+                <button type="button" class="linkbtn" id="cf-draft-clear">Clear draft</button>
+              </p>
+              <p id="cf-status" class="status-msg" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="border-t border-border">
-      <div
-        class="max-w-5xl mx-auto px-5 md:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground"
-      >
-        <span>© <span id="year"></span> <span>Aydope. All rights reserved.</span></span>
-        <p class="brand-tagline text-sm mb-3">Ideas into reality.</p>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-g">
+          <div>
+            <p class="k">Follow</p>
+            <ul>
+              <li><a href="https://t.me/aydope" rel="noopener">Telegram</a></li>
+              <li>
+                <a href="https://www.linkedin.com/in/mohammad-amin-sadeghi" rel="noopener"
+                  >LinkedIn</a
+                >
+              </li>
+              <li><a href="https://github.com/aydope" rel="noopener">GitHub</a></li>
+              <li><a href="https://x.com/_aydope" rel="noopener">X</a></li>
+              <li><a href="https://instagram.com/aydope.dev" rel="noopener">Instagram</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="k">General enquiries</p>
+            <p><a href="mailto:amin0xa1b@gmail.com">amin0xa1b@gmail.com</a></p>
+          </div>
+          <div>
+            <p class="k">Portfolio</p>
+            <p><a href="/portfolio/">Developer portfolio</a></p>
+          </div>
+        </div>
+        <div class="foot-b">
+          <p>
+            &copy; <span id="year">2026</span> Aydope. Web design and development by Amin Sadeghi,
+            working remotely from Tehran.
+          </p>
+          <p>Built by Aydope with ♥</p>
+          <p><a href="/cache/">Cache &amp; updates</a></p>
+          <p><button type="button" class="linkbtn" data-open-prefs>Display settings</button></p>
+        </div>
       </div>
     </footer>
-    <script src="src/js/app.js"></script>
-    <script src="src/js/projects-data.js"></script>
-    <script src="src/js/projects.js"></script>
-    <script src="src/js/smooth-scroll.js"></script>
+    <nav class="spy" aria-label="Page sections">
+      <ol>
+        <li>
+          <a href="#home" data-spy="home"><span class="sr">Home</span></a>
+        </li>
+        <li>
+          <a href="#work" data-spy="work"><span class="sr">Work</span></a>
+        </li>
+        <li>
+          <a href="#services" data-spy="services"><span class="sr">Services</span></a>
+        </li>
+        <li>
+          <a href="#process" data-spy="process"><span class="sr">Process</span></a>
+        </li>
+        <li>
+          <a href="#faq" data-spy="faq"><span class="sr">FAQ</span></a>
+        </li>
+        <li>
+          <a href="#contact" data-spy="contact"><span class="sr">Contact</span></a>
+        </li>
+      </ol>
+    </nav>
+    <button type="button" class="totop" id="totop" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
+        <circle class="ring-bg" cx="22" cy="22" r="19" />
+        <circle class="ring" cx="22" cy="22" r="19" pathLength="100" />
+        <path
+          d="M22 28V16M16.5 21.5 22 16l5.5 5.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <div class="net" id="net" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="dlg" id="project-dialog" aria-labelledby="pd-title">
+      <div class="dlg-in pd">
+        <button type="button" class="dlg-x" data-pd="close" aria-label="Close project details">
+          &times;
+        </button>
+        <div class="pd-media"><img id="pd-img" alt="" width="1200" height="900" /></div>
+        <div class="pd-body">
+          <p class="tags" id="pd-tags"></p>
+          <h2 id="pd-title"></h2>
+          <p id="pd-desc" class="pd-desc"></p>
+          <ul class="pd-tech" id="pd-tech" aria-label="Technology"></ul>
+          <p class="pd-actions" id="pd-actions"></p>
+          <div class="pd-nav">
+            <button type="button" class="pillb pillb-line" data-pd="prev">Previous</button>
+            <span id="pd-count" aria-live="polite"></span>
+            <button type="button" class="pillb pillb-line" data-pd="next">Next</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="prefs" aria-labelledby="prefs-title">
+      <form method="dialog" class="dlg-in pf">
+        <button class="dlg-x" value="close" aria-label="Close display settings">&times;</button>
+        <h2 id="prefs-title">Display settings</h2>
+        <p class="pf-lead">Changes apply right away and are saved on this device only.</p>
+        <fieldset>
+          <legend>Theme</legend>
+          <div class="seg">
+            <label><input type="radio" name="theme" value="auto" /><span>Auto</span></label>
+            <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+            <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Text size</legend>
+          <div class="seg">
+            <label><input type="radio" name="text" value="md" /><span>Normal</span></label>
+            <label><input type="radio" name="text" value="lg" /><span>Large</span></label>
+            <label><input type="radio" name="text" value="xl" /><span>Extra large</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Motion</legend>
+          <div class="seg">
+            <label
+              ><input type="radio" name="motion" value="auto" /><span>Follow my device</span></label
+            >
+            <label
+              ><input type="radio" name="motion" value="reduce" /><span>Reduce motion</span></label
+            >
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Contrast</legend>
+          <div class="seg">
+            <label><input type="radio" name="contrast" value="normal" /><span>Normal</span></label>
+            <label><input type="radio" name="contrast" value="high" /><span>High</span></label>
+          </div>
+        </fieldset>
+        <p class="pf-actions">
+          <button type="button" class="pillb pillb-line" id="prefs-reset">Reset to defaults</button>
+          <button class="pillb pillb-dark" value="close">Done</button>
+        </p>
+      </form>
+    </dialog>
+
+    <div class="cursor" aria-hidden="true"><span></span></div>
+    <script src="/src/js/form-validate.js?v=1" defer></script>
+    <script src="/src/js/pwa.js?v=1" defer></script>
+    <script src="/src/js/landing.js?v=7" defer></script>
+    <script src="/src/js/ui.js?v=1" defer></script>
   </body>
 </html>

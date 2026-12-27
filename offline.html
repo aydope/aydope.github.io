@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="author" content="Amin Sadeghi" />
+    <meta name="theme-color" content="#eef0f8" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://aydope.github.io/src/assets/logo/favicon-96x96.png?v=4"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="https://aydope.github.io/src/assets/logo/favicon.ico?v=4" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://aydope.github.io/src/assets/logo/apple-touch-icon.png?v=4"
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/inter-tight-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/landing.css?v=7" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var p = JSON.parse(localStorage.getItem('aydope-prefs') || '{}');
+          var dark =
+            p.theme === 'dark' ||
+            (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
+          if (p.text === 'lg' || p.text === 'xl') d.dataset.text = p.text;
+          if (p.motion === 'reduce') d.dataset.motion = 'reduce';
+          if (p.contrast === 'high') d.dataset.contrast = 'high';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = dark ? '#07070d' : '#eef0f8';
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aydope — You are offline</title>
+    <meta
+      name="description"
+      content="You are offline. Pages you opened before are still available."
+    />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="nf">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nf-top">
+      <a class="brand" href="/" aria-label="Aydope home"
+        ><img
+          class="mark"
+          src="/src/assets/logo/favicon-96x96.png"
+          width="32"
+          height="32"
+          alt=""
+        /><span>aydope</span></a
+      >
+    </header>
+    <main id="main" class="nf-main wrap" tabindex="-1">
+      <div class="nf-copy">
+        <p class="eyebrow">Offline</p>
+        <h1>You are offline.</h1>
+        <p class="lead">
+          This page is not saved on your device yet. Pages you visited before still open. Check your
+          connection and try again.
+        </p>
+        <p class="nf-actions">
+          <a class="pillb pillb-dark pillb-lg" href="/"
+            ><span>Try the home page</span
+            ><span class="dotc"
+              ><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path
+                  d="M4 12 12 4M5.5 4H12v6.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></span
+          ></a>
+          <a class="pillb pillb-line pillb-lg" href="/portfolio/"
+            ><span>Developer portfolio</span></a
+          >
+        </p>
+      </div>
+      <div class="nf-art off" aria-hidden="true"><i></i></div>
+    </main>
+  </body>
+</html>
